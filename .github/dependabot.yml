@@ -37,7 +37,17 @@ updates:
     directory: "/ui/"
     schedule:
       interval: "daily"
+    # The default of 5 is easily filled by majors nobody takes, which silently blocks all other bumps.
+    open-pull-requests-limit: 10
     groups:
+      # Jest packages share a major; bumping one alone fails the test run.
+      jest:
+        patterns:
+          - "jest"
+          - "babel-jest"
+          - "ts-jest"
+          - "@types/jest"
+          - "jest-environment-jsdom"
       # react-dom throws at runtime unless react is the exact same version.
       react:
         patterns:
