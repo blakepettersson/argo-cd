@@ -6,10 +6,15 @@ import {ApplicationNodeInfo} from './application-node-info';
 jest.mock('../../../shared/services', () => ({
     services: {
         viewPreferences: {
-            getPreferences: jest.fn(() => Promise.resolve({appDetails: {resourceView: 'manifest'}})),
             updatePreferences: jest.fn()
         }
     }
+}));
+
+// A stable object: useViewPreferences callers expect the same snapshot until preferences change.
+const mockPrefs = {appDetails: {resourceView: 'manifest'}};
+jest.mock('../../../shared/hooks/use-view-preferences', () => ({
+    useViewPreferences: (select?: (pref: unknown) => unknown) => (select ? select(mockPrefs) : mockPrefs)
 }));
 
 jest.mock('../../../shared/components/yaml-editor/yaml-editor', () => ({

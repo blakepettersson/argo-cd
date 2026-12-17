@@ -7,7 +7,6 @@ jest.mock('argo-ui', () => {
     const actual = jest.requireActual('argo-ui');
     return {
         ...actual,
-        DataLoader: ({children}: {children: (data: unknown) => React.ReactNode}) => children({appList: {favoritesAppList: []}}),
         Tooltip: ({children}: {children?: React.ReactNode}) => <>{children}</>
     };
 });
@@ -27,18 +26,12 @@ jest.mock('../../../shared/context', () => ({
     AuthSettingsCtx: React.createContext({})
 }));
 
-jest.mock('../../../shared/services', () => ({
-    services: {
-        viewPreferences: {
-            getPreferences: () => ({
-                subscribe: (observer: {next: (v: unknown) => void}) => {
-                    observer.next({appList: {favoritesAppList: []}});
-                    return {unsubscribe: jest.fn()};
-                }
-            }),
-            updatePreferences: jest.fn()
-        }
-    }
+jest.mock('../../../shared/services', () => ({services: {viewPreferences: {updatePreferences: jest.fn()}}}));
+
+// A stable object: useViewPreferences callers expect the same snapshot until preferences change.
+const mockPrefs = {appList: {favoritesAppList: []}};
+jest.mock('../../../shared/hooks/use-view-preferences', () => ({
+    useViewPreferences: (select?: (pref: unknown) => unknown) => (select ? select(mockPrefs) : mockPrefs)
 }));
 
 jest.mock('./appset-tile', () => ({
