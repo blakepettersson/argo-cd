@@ -151,7 +151,7 @@ jobs:
 
           files=$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files?per_page=100" | jq -s '
             def docs: test("^docs/|\\.md$") and (test("(^|/)(AGENTS|CLAUDE)\\.md$") | not);
-            def tests: test("_test\\.go$|\\.test\\.tsx?$|\\.snap$|(^|/)testdata/|^test/");
+            def tests: test("_test\\.(go|yaml)$|\\.test\\.tsx?$|\\.snap$|(^|/)testdata/|^test/");
             def generated: test("\\.pb\\.go$|\\.pb\\.gw\\.go$|/zz_generated[^/]*$|/openapi_generated\\.go$|/generated\\.proto$|(^|/)go\\.sum$|(^|/)mocks/|^assets/swagger\\.json$|^manifests/([^/]+/)?[^/]*install[^/]*\\.yaml$|^manifests/crds/|^pkg/client/|/resource-customizations\\.ts$");
             add // []
             | {
